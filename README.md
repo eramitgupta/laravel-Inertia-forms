@@ -21,12 +21,6 @@ Whether you're creating a simple contact form or a multi-step wizard, Laravel In
 
 </div>
 
-<!-- saas-laravel:start -->
-
-> Sponsored by [SaaS Laravel](https://saas-laravel.com/?utm_source=github&utm_medium=readme&utm_campaign=laravel-Inertia-forms), a Laravel 13 starter kit for multi-tenant SaaS apps with a database per tenant.
-
-<!-- saas-laravel:end -->
-
 ---
 
 ## Why Laravel Inertia Forms?
