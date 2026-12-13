@@ -52,7 +52,8 @@ export function fieldId(formId: string, name: string): string {
 
 /**
  * Laravel cannot read multipart bodies for PUT/PATCH/DELETE, so file forms
- * are sent as POST with a `_method` override.
+ * are sent as POST with a `_method` override. Send `_method` before the form
+ * data: Laravel for Rust reads multipart fields only up to the first file.
  */
 export function submissionTarget(schema: FormSchema): {
     method: FormSchema['method'];

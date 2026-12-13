@@ -265,10 +265,12 @@
         }
         submitter = button ?? root?.querySelector<HTMLElement>('[type="submit"]') ?? null;
         const { method, spoof } = submissionTarget(schema);
+        // `_method` goes first: Laravel for Rust reads a multipart body's fields only up to
+        // the first file, so it must come before any file. PHP Laravel reads them all.
         inertia.transform((payload) => ({
+            ...(spoof ? { _method: spoof } : {}),
             ...(toPlain(payload.fields) as Record<string, unknown>),
             ...(intent ? { [intent.key]: intent.value } : {}),
-            ...(spoof ? { _method: spoof } : {}),
         }));
         inertia.submit(method, schema.action, {
             forceFormData: schema.hasFiles,
